@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ink-950 text-slate-200 font-sans antialiased;
+    margin: 0;
+    overflow: hidden;
+  }
+  /* Thin scrollbars to match the studio aesthetic */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a3344;
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #36425a;
+  }
+}
+
+@layer components {
+  .panel-card {
+    @apply rounded-xl border border-edge bg-ink-850/70 backdrop-blur-sm;
+  }
+  .field-label {
+    @apply text-[11px] font-medium uppercase tracking-wider text-slate-400;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-edge
+      bg-ink-800 px-3 py-2 text-sm font-medium text-slate-200
+      transition-colors duration-150 hover:bg-ink-750 hover:border-slate-500
+      focus:outline-none focus:ring-1 focus:ring-moss-400/60;
+  }
+  .btn-accent {
+    @apply border-moss-400/40 bg-moss-400/10 text-moss-300
+      hover:bg-moss-400/20 hover:border-moss-400/70;
+  }
+  .preset-card {
+    @apply cursor-pointer rounded-xl border border-edge bg-ink-850 p-3
+      transition-all duration-200 hover:border-moss-400/60 hover:bg-ink-800
+      hover:-translate-y-0.5;
+  }
+  .preset-card-active {
+    @apply border-moss-400/70 bg-moss-400/10;
+  }
+}
+
+/* Range slider styling — minimal, in-keeping with the dark theme */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: #2a3344;
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #34d399;
+  cursor: pointer;
+  border: 2px solid #0e1117;
+  transition: transform 0.12s ease;
+}
+input[type='range']::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #34d399;
+  cursor: pointer;
+  border: 2px solid #0e1117;
+}
+
+/* Fade-in used when switching presets / derivations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade {
+  animation: fadeIn 0.28s ease-out;
+}
